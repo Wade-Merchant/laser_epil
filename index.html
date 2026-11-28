@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Студия лазерной эпиляции в СПб — гладкая кожа без бритья</title>
+<meta name="description" content="Лазерная эпиляция в Санкт-Петербурге: диодный лазер, безопасно для любого фототипа, минус до 90% волос за курс. Бесплатная консультация. Напишите нам в Telegram.">
+<meta name="theme-color" content="#fff8f6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#fff8f6;
+    --ink:#2a1b23;
+    --muted:#7c6a72;
+    --accent:#d4708f;
+    --accent-dark:#b9536f;
+    --lilac:#8b6bb1;
+    --card:#ffffff;
+    --line:#f0e0e4;
+    --radius:22px;
+    --shadow:0 18px 40px -22px rgba(90,40,60,.35);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:'Manrope',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+  body::before{
+    content:"";
+    position:fixed;
+    inset:-20% -10% auto -10%;
+    height:70vh;
+    background:
+      radial-gradient(45% 55% at 20% 20%, rgba(212,112,143,.20), transparent 70%),
+      radial-gradient(40% 50% at 85% 10%, rgba(139,107,177,.18), transparent 70%);
+    pointer-events:none;
+    z-index:0;
+  }
+  img{max-width:100%;display:block}
+  a{color:inherit}
+
+  .container{
+    width:100%;
+    max-width:1140px;
+    margin:0 auto;
+    padding:0 clamp(16px,4vw,32px);
+    position:relative;
+    z-index:1;
+  }
+
+  /* ---------- Шапка ---------- */
+  .header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(255,248,246,.82);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid rgba(240,224,228,.9);
+  }
+  .header__inner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    padding:14px 0;
+  }
+  .logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-weight:800;
+    letter-spacing:-.02em;
+    font-size:1.05rem;
+    text-decoration:none;
+    white-space:nowrap;
+  }
+  .logo__mark{
+    width:34px;height:34px;flex:none;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--lilac));
+    display:grid;place-items:center;
+    color:#fff;font-size:15px;
+    box-shadow:0 8px 18px -10px rgba(185,83,111,.9);
+  }
+  .logo small{
+    display:block;
+    font-size:.7rem;
+    font-weight:500;
+    color:var(--muted);
+    letter-spacing:0;
+    line-height:1.2;
+  }
+  .nav{display:flex;gap:26px;font-size:.92rem;font-weight:500}
+  .nav a{text-decoration:none;color:var(--muted);transition:color .2s}
+  .nav a:hover{color:var(--accent-dark)}
+
+  /* ---------- Кнопки ---------- */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:15px 28px;
+    border-radius:999px;
+    font-weight:700;
+    font-size:.98rem;
+    text-decoration:none;
+    border:0;
+    cursor:pointer;
+    transition:transform .18s ease, box-shadow .18s ease, background .18s ease;
+    white-space:nowrap;
+  }
+  .btn--primary{
+    color:#fff;
+    background:linear-gradient(135deg,var(--accent),var(--accent-dark));
+    box-shadow:0 14px 28px -14px rgba(185,83,111,.85);
+  }
+  .btn--primary:hover{transform:translateY(-2px);box-shadow:0 20px 34px -16px rgba(185,83,111,.9)}
+  .btn--ghost{
+    color:var(--ink);
+    background:rgba(255,255,255,.85);
+    border:1px solid var(--line);
+  }
+  .btn--ghost:hover{transform:translateY(-2px);border-color:#e2c6cd}
+  .btn--small{padding:11px 20px;font-size:.9rem}
+  .btn--light{
+    background:#fff;
+    color:var(--accent-dark);
+    box-shadow:0 16px 32px -18px rgba(0,0,0,.5);
+  }
+  .btn:focus-visible, .nav a:focus-visible, summary:focus-visible{
+    outline:3px solid rgba(139,107,177,.55);
+    outline-offset:3px;
+  }
+  .header .btn--small{display:none}
+
+  /* ---------- Hero ---------- */
+  .hero{padding:clamp(40px,7vw,84px) 0 clamp(32px,5vw,56px)}
+  .hero__inner{max-width:880px}
+  .badges{
+    display:flex;flex-wrap:wrap;gap:8px;
+    list-style:none;margin:0 0 22px;padding:0;
+  }
+  .badges li{
+    font-size:.8rem;font-weight:600;
+    padding:7px 14px;border-radius:999px;
+    background:rgba(255,255,255,.9);
+    border:1px solid var(--line);
+    color:var(--muted);
+  }
+  h1{
+    font-size:clamp(1.95rem,5.2vw,3.5rem);
+    line-height:1.08;
+    letter-spacing:-.035em;
+    font-weight:800;
+    margin:0 0 20px;
+  }
+  h1 em{
+    font-style:normal;
+    background:linear-gradient(120deg,var(--accent-dark),var(--lilac));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+  }
+  .lead{
+    font-size:clamp(1rem,1.9vw,1.15rem);
+    color:var(--muted);
+    max-width:620px;
+    margin:0 0 30px;
+  }
+  .hero__actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+  .hero__note{
+    margin:22px 0 0;
+    font-size:.85rem;
+    color:var(--muted);
+    display:flex;align-items:center;gap:8px;
+  }
+  .dot{
+    width:8px;height:8px;border-radius:50%;
+    background:#4caf7d;flex:none;
+    box-shadow:0 0 0 4px rgba(76,175,125,.16);
+  }
+
+  /* ---------- Секции ---------- */
+  section{position:relative;z-index:1}
+  .section{padding:clamp(36px,5vw,64px) 0}
+  .section__title{
+    font-size:clamp(1.45rem,3.2vw,2.1rem);
+    line-height:1.15;
+    letter-spacing:-.03em;
+    font-weight:800;
+    margin:0 0 12px;
+  }
+  .section__sub{
+    color:var(--muted);
+    margin:0 0 32px;
+    max-width:600px;
+    font-size:1rem;
+  }
+
+  /* ---------- Оффер ---------- */
+  .offer{
+    border-radius:calc(var(--radius) + 8px);
+    padding:clamp(24px,4vw,44px);
+    background:
+      radial-gradient(120% 140% at 100% 0%, rgba(139,107,177,.10), transparent 60%),
+      linear-gradient(135deg,#ffffff,#fff3f5);
+    border:1px solid var(--line);
+    box-shadow:var(--shadow);
+    display:grid;
+    gap:clamp(20px,3vw,40px);
+    grid-template-columns:1fr;
+  }
+  @media(min-width:860px){
+    .offer{grid-template-columns:1.25fr .75fr;align-items:center}
+  }
+  .offer h2{
+    font-size:clamp(1.3rem,2.6vw,1.75rem);
+    line-height:1.2;
+    letter-spacing:-.025em;
+    margin:0 0 14px;
+    font-weight:800;
+  }
+  .offer p{margin:0 0 20px;color:var(--muted);font-size:.98rem}
+  .offer ul{
+    list-style:none;
+    margin:0;padding:0;
+    display:grid;gap:10px;
+    font-size:.95rem;
+  }
+  .offer ul li{display:flex;gap:10px;align-items:flex-start}
+  .check{
+    flex:none;width:22px;height:22px;border-radius:50%;
+    background:rgba(212,112,143,.14);
+    color:var(--accent-dark);
+    display:grid;place-items:center;
+    font-size:.75rem;font-weight:800;
+    margin-top:2px;
+  }
+  .offer__price{
+    background:#fff;
+    border-radius:var(--radius);
+    border:1px solid var(--line);
+    padding:clamp(20px,3vw,28px);
+    text-align:center;
+    box-shadow:0 14px 30px -26px rgba(90,40,60,.5);
+  }
+  .offer__price .old{
+    color:#b9a7ad;
+    text-decoration:line-through;
+    font-size:.95rem;
+    display:block;
+  }
+  .offer__price .big{
+    display:block;
+    font-size:clamp(2rem,5vw,2.6rem);
+    font-weight:800;
+    letter-spacing:-.04em;
+    line-height:1.1;
+    color:var(--accent-dark);
+    margin:2px 0 4px;
+  }
+  .offer__price .cap{
+    display:block;
+    font-size:.82rem;
+    color:var(--muted);
+    margin-bottom:18px;
+  }
+  .offer__price .btn{width:100%}
+
+  /* ---------- Преимущества ---------- */
+  .grid{
+    display:grid;
+    gap:16px;
+    grid-template-columns:repeat(auto-fit,minmax(248px,1fr));
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:clamp(20px,3vw,26px);
+    transition:transform .2s ease, box-shadow .2s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .card__icon{
+    width:46px;height:46px;
+    border-radius:14px;
+    display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(212,112,143,.16),rgba(139,107,177,.16));
+    font-size:1.25rem;
+    margin-bottom:16px;
+  }
+  .card h3{
+    font-size:1.02rem;
+    margin:0 0 8px;
+    letter-spacing:-.02em;
+    font-weight:800;
+  }
+  .card p{margin:0;color:var(--muted);font-size:.92rem}
+
+  /* ---------- Шаги ---------- */
+  .steps{
+    display:grid;
+    gap:16px;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    counter-reset:step;
+  }
+  .step{
+    background:rgba(255,255,255,.75);
+    border:1px dashed #e9d3d9;
+    border-radius:var(--radius);
+    padding:22px;
+    counter-increment:step;
+  }
+  .step::before{
+    content:counter(step);
+    display:grid;place-items:center;
+    width:32px;height:32px;
+    border-radius:50%;
+    background:linear-gradient(135deg,var(--accent),var(--lilac));
+    color:#fff;
+    font-weight:800;
+    font-size:.85rem;
+    margin-bottom:12px;
+  }
+  .step h3{font-size:.98rem;margin:0 0 6px;font-weight:800;letter-spacing:-.02em}
+  .step p{margin:0;font-size:.9rem;color:var(--muted)}
+
+  /* ---------- FAQ ---------- */
+  .faq{max-width:820px}
+  .faq details{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:18px;
+    padding:0 22px;
+    margin-bottom:12px;
+    transition:border-color .2s ease, box-shadow .2s ease;
+  }
+  .faq details[open]{
+    border-color:#e8cfd6;
+    box-shadow:0 16px 34px -30px rgba(90,40,60,.55);
+  }
+  .faq summary{
+    list-style:none;
+    cursor:pointer;
+    padding:20px 40px 20px 0;
+    font-weight:700;
+    font-size:.98rem;
+    letter-spacing:-.01em;
+    position:relative;
+  }
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{
+    content:"+";
+    position:absolute;
+    right:0;top:50%;
+    transform:translateY(-50%);
+    font-size:1.4rem;
+    font-weight:400;
+    color:var(--accent);
+    line-height:1;
+    transition:transform .22s ease;
+  }
+  .faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+  .faq p{
+    margin:0 0 20px;
+    color:var(--muted);
+    font-size:.93rem;
+    padding-right:8px;
+  }
+
+  /* ---------- Финальный CTA ---------- */
+  .cta{
+    border-radius:calc(var(--radius) + 8px);
+    padding:clamp(30px,5vw,56px);
+    text-align:center;
+    color:#fff;
+    background:
+      radial-gradient(90% 120% at 15% 0%, rgba(255,255,255,.22), transparent 60%),
+      linear-gradient(135deg,var(--accent) 0%, var(--accent-dark) 45%, var(--lilac) 100%);
+    box-shadow:0 30px 60px -34px rgba(139,107,177,.9);
+  }
+  .cta h2{
+    font-size:clamp(1.45rem,3.4vw,2.2rem);
+    line-height:1.15;
+    letter-spacing:-.03em;
+    margin:0 0 12px;
+    font-weight:800;
+  }
+  .cta p{
+    margin:0 auto 28px;
+    max-width:520px;
+    opacity:.92;
+    font-size:1rem;
+  }
+  .cta .btn--light:hover{transform:translateY(-2px)}
+  .cta small{
+    display:block;
+    margin-top:18px;
+    font-size:.8rem;
+    opacity:.85;
+  }
+
+  /* ---------- Подвал ---------- */
+  .footer{
+    padding:34px 0 40px;
+    border-top:1px solid var(--line);
+    margin-top:clamp(36px,5vw,64px);
+    font-size:.84rem;
+    color:var(--muted);
+  }
+  .footer__inner{
+    display:flex;
+    flex-wrap:wrap;
+    gap:18px 32px;
+    justify-content:space-between;
+    align-items:flex-start;
+  }
+  .footer a{color:var(--accent-dark);text-decoration:none;font-weight:600}
+  .footer a:hover{text-decoration:underline}
+  .footer__legal{
+    margin-top:18px;
+    font-size:.76rem;
+    color:#a3909a;
+    max-width:760px;
+  }
+
+  /* ---------- Липкая кнопка на мобильных ---------- */
+  .sticky-cta{
+    position:fixed;
+    left:0;right:0;bottom:0;
+    z-index:60;
+    padding:10px 16px calc(10px + env(safe-area-inset-bottom));
+    background:rgba(255,248,246,.94);
+    backdrop-filter:blur(12px);
+    border-top:1px solid var(--line);
+    display:none;
+  }
+  .sticky-cta .btn{width:100%}
+
+  @media(max-width:760px){
+    .nav{display:none}
+    .header .btn--small{display:inline-flex}
+    .sticky-cta{display:block}
+    body{padding-bottom:78px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  }
+</style>
+</head>
+<body>
+
+<!-- ================= ШАПКА ================= -->
+<header class="header">
+  <div class="container header__inner">
+    <!-- ЗАМЕНИТЕ: название студии -->
+    <a class="logo" href="#top">
+      <span class="logo__mark" aria-hidden="true">✦</span>
+      <span>
+        LUMIÈRE
+        <small>студия лазерной эпиляции · СПб</small>
+      </span>
+    </a>
+
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#offer">Предложение</a>
+      <a href="#benefits">Преимущества</a>
+      <a href="#process">Как проходит</a>
+      <a href="#faq">Вопросы</a>
+    </nav>
+
+    <a class="btn btn--primary btn--small"
+       href="https://t.me/ianakuptsova" target="_blank" rel="noopener">
+      Написать мне
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="container hero__inner">
+      <ul class="badges">
+        <li>Диодный лазер</li>
+        <li>Безопасно для любого фототипа</li>
+        <li>Санкт-Петербург</li>
+      </ul>
+
+      <h1>Гладкая кожа <em>без бритвы и раздражения</em> — до 90% волос уходит за курс</h1>
+
+      <p class="lead">
+        Лазерная эпиляция в СПб на современном диодном лазере: комфортные процедуры,
+        заметный результат уже после первых сеансов и прозрачная цена без навязанных услуг.
+      </p>
+
+      <div class="hero__actions">
+        <a class="btn btn--primary"
+           href="https://t.me/ianakuptsova" target="_blank" rel="noopener">
+          Написать мне в Telegram
+        </a>
+        <a class="btn btn--ghost" href="#offer">Смотреть предложение</a>
+      </div>
+
+      <p class="hero__note">
+        <span class="dot" aria-hidden="true"></span>
+        Отвечаю лично, обычно в течение 15 минут
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= ОФФЕР ================= -->
+  <section class="section" id="offer">
+    <div class="container">
+      <div class="offer">
+        <div>
+          <h2>Первое знакомство: консультация и пробная зона со скидкой</h2>
+          <p>
+            Приходите на бесплатную консультацию: определим ваш фототип, подберём
+            режим и рассчитаем стоимость курса. Никаких обязательств и скрытых платежей.
+          </p>
+          <ul>
+            <li><span class="check" aria-hidden="true">✓</span> Бесплатная консультация и тест на переносимость</li>
+            <li><span class="check" aria-hidden="true">✓</span> Пробная зона — чтобы оценить результат до покупки курса</li>
+            <li><span class="check" aria-hidden="true">✓</span> Индивидуальный план: нужное количество сеансов, а не «до результата»</li>
+            <li><span class="check" aria-hidden="true">✓</span> Скидка на первый курс при записи в день консультации</li>
+          </ul>
+        </div>
+
+        <div class="offer__price">
+          <span class="old">2 900 ₽</span>
+          <span class="big">990 ₽</span>
+          <span class="cap">пробная зона + консультация</span>
+          <a class="btn btn--primary"
+             href="https://t.me/ianakuptsova" target="_blank" rel="noopener">
+            Записаться в Telegram
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= ПРЕИМУЩЕСТВА ================= -->
+  <section class="section" id="benefits">
+    <div class="container">
+      <h2 class="section__title">Почему выбирают нас</h2>
+      <p class="section__sub">
+        Мы не обещаем «навсегда за один раз» — мы честно говорим, сколько сеансов
+        нужно именно вам и как поддерживать результат.
+      </p>
+
+      <div class="grid">
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">✨</div>
+          <h3>Результат уже после 1-го сеанса</h3>
+          <p>Волосы становятся тоньше и растут заметно реже, кожа — гладкая без ежедневного бритья.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">🛡️</div>
+          <h3>Безопасно для кожи</h3>
+          <p>Диодный лазер с охлаждением: подходит для чувствительных зон и любого фототипа кожи.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">💗</div>
+          <h3>Комфорт без боли</h3>
+          <p>Работаем на комфортных режимах. Ощущения — как лёгкое тепло, а не «терпеть».</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">💳</div>
+          <h3>Честные цены</h3>
+          <p>Стоимость известна до процедуры. Курс можно разделить на несколько платежей.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">📍</div>
+          <h3>Удобно добираться</h3>
+          <p>Студия в центре Санкт-Петербурга, 5 минут от метро. Работаем и в вечернее время.</p>
+        </article>
+
+        <article class="card">
+          <div class="card__icon" aria-hidden="true">🤍</div>
+          <h3>Без навязанных услуг</h3>
+          <p>Не продаём лишние процедуры и «обязательные» средства. Только то, что действительно нужно.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= КАК ПРОХОДИТ ================= -->
+  <section class="section" id="process">
+    <div class="container">
+      <h2 class="section__title">Как проходит визит</h2>
+      <p class="section__sub">Первый раз — всегда волнительно. Поэтому всё просто и предсказуемо.</p>
+
+      <div class="steps">
+        <div class="step">
+          <h3>Знакомство и консультация</h3>
+          <p>Обсуждаем зону, фототип и противопоказания. Отвечаю на вопросы и рассчитываю курс.</p>
+        </div>
+        <div class="step">
+          <h3>Подготовка и процедура</h3>
+          <p>Очищаем кожу, при необходимости наносим анестезию. Сама процедура — от 10 до 40 минут.</p>
+        </div>
+        <div class="step">
+          <h3>Уход и план</h3>
+          <p>Даю памятку по уходу и назначаю дату следующего сеанса — обычно через 3–6 недель.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq">
+    <div class="container">
+      <h2 class="section__title">Частые вопросы</h2>
+      <p class="section__sub">Если не нашли ответ — напишите мне в Telegram, разберёмся вместе.</p>
+
+      <div class="faq">
+        <details>
+          <summary>Это больно?</summary>
+          <p>
+            Большинство клиентов описывают ощущения как лёгкое покалывание или тепло.
+            В чувствительных зонах мы снижаем мощность и при необходимости используем
+            обезболивающий крем — процедура остаётся комфортной.
+          </p>
+        </details>
+
+        <details>
+          <summary>Сколько сеансов нужно?</summary>
+          <p>
+            Обычно 6–10 процедур с интервалом 3–6 недель: количество зависит от зоны,
+            фототипа, гормонального фона и плотности волос. Точный план вы получите
+            после консультации — мы не продаём «пакеты наугад».
+          </p>
+        </details>
+
+        <details>
+          <summary>Подходит ли лазер для смуглой кожи и загара?</summary>
+          <p>
+            Да, диодный лазер работает с разными фототипами. Важно не приходить на
+            процедуру сразу после активного загара или солярия — между загаром и сеансом
+            нужно выдержать 2–3 недели. Это обсудим на консультации.
+          </p>
+        </details>
+
+        <details>
+          <summary>Как подготовиться к процедуре?</summary>
+          <p>
+            За 3–4 недели до сеанса не выщипывайте и не воскуйте волосы — брить можно.
+            В день процедуры не наносите кремы, дезодоранты и масла на зону, а за сутки
+            лучше отказаться от алкоголя и интенсивных тренировок.
+          </p>
+        </details>
+
+        <details>
+          <summary>Есть ли противопоказания?</summary>
+          <p>
+            Беременность и лактация, онкологические заболевания, острые воспаления и
+            повреждения кожи в зоне обработки, приём фотосенсибилизирующих препаратов.
+            Полный список и ваши индивидуальные риски обсудим на консультации.
+          </p>
+        </details>
+
+        <details>
+          <summary>Как записаться?</summary>
+          <p>
+            Напишите мне в Telegram — <a href="https://t.me/ianakuptsova" target="_blank" rel="noopener">@ianakuptsova</a>.
+            Подберём удобное время, а если нужно — сначала просто ответим на вопросы.
+          </p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CTA ================= -->
+  <section class="section">
+    <div class="container">
+      <div class="cta">
+        <h2>Начните с бесплатной консультации</h2>
+        <p>
+          Напишите мне в Telegram — расскажу про подготовку, стоимость и свободные окна.
+          Это ни к чему не обязывает.
+        </p>
+        <a class="btn btn--light"
+           href="https://t.me/ianakuptsova" target="_blank" rel="noopener">
+          Написать мне
+        </a>
+        <small>Telegram: @ianakuptsova</small>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ================= ПОДВАЛ ================= -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__inner">
+      <div>
+        <strong>LUMIÈRE</strong> — студия лазерной эпиляции<br>
+        <!-- ЗАМЕНИТЕ: адрес и телефон -->
+        Санкт-Петербург, ул. Примерная, 15 · 5 минут от метро<br>
+        Ежедневно 10:00–21:00
+      </div>
+      <div>
+        Telegram: <a href="https://t.me/ianakuptsova" target="_blank" rel="noopener">@ianakuptsova</a><br>
+        <!-- ЗАМЕНИТЕ: телефон и другие контакты -->
+        Телефон: +7 (___) ___-__-__
+      </div>
+    </div>
+    <p class="footer__legal">
+      Имеются противопоказания. Необходима консультация специалиста.
+      Информация на сайте не является публичной офертой.
+      <!-- ЗАМЕНИТЕ: ИП / ООО, ИНН, политика конфиденциальности -->
+      © <span id="year">2025</span> Студия лазерной эпиляции. Все права защищены.
+    </p>
+  </div>
+</footer>
+
+<!-- Липкая кнопка для мобильных -->
+<div class="sticky-cta">
+  <a class="btn btn--primary"
+     href="https://t.me/ianakuptsova" target="_blank" rel="noopener">
+    Написать мне в Telegram
+  </a>
+</div>
+
+<script>
+  // Актуальный год в подвале
+  document.getElementById('year').textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>
